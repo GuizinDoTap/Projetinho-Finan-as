@@ -1,4 +1,4 @@
-const CACHE = "ganhos-gastos-v2";
+const CACHE = "ganhos-gastos-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
