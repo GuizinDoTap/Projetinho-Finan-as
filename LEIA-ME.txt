@@ -1,0 +1,41 @@
+GANHOS x GASTOS v2 - app instalavel (PWA)
+
+ARQUIVOS: index.html, manifest.webmanifest, sw.js, icons/
+
+TESTAR NO PC (precisa de servidor)
+  python -m http.server 8000  ->  http://localhost:8000
+
+INSTALAR NO CELULAR
+  1. Hospede a pasta com HTTPS (Netlify Drop: app.netlify.com/drop, ou GitHub Pages).
+  2. Abra o endereco no celular.
+     Android/Chrome: menu > Instalar app.  iPhone/Safari: Compartilhar > Adicionar a Tela de Inicio.
+  Se ja tinha a v1 instalada, abra o app 2 vezes (ou reinstale) para atualizar.
+
+LANCAMENTO RAPIDO (campo no topo)
+  mercado 85                -> gasto, categoria Mercado
+  +3000 salario             -> ganho, categoria Salario
+  tv 1200 6x cartao         -> gasto parcelado em 6 meses no cartao
+  uber 32 ontem             -> gasto com data de ontem
+  O microfone faz o mesmo falando (ex.: "mercado oitenta e cinco" pode falhar; diga "mercado 85").
+
+SINCRONIZAR ENTRE CELULARES (Supabase, gratis)
+  1. Crie um projeto em supabase.com.
+  2. No SQL Editor, rode:
+
+     create table sync (
+       code text primary key,
+       data jsonb not null,
+       updated_at timestamptz default now()
+     );
+     alter table sync enable row level security;
+     create policy "acesso por codigo" on sync for all to anon using (true) with check (true);
+
+  3. Em Project Settings > API copie o "Project URL" e a chave "anon public".
+  4. No app: engrenagem > Sincronizar entre celulares. Cole URL, chave e escolha um
+     CODIGO SECRETO LONGO (uma frase unica). Use os mesmos tres campos em todos os celulares.
+  O codigo funciona como senha: quem tiver URL + chave + codigo le seus dados. Nao compartilhe.
+
+OBSERVACOES
+  - Ao editar arquivos, troque "ganhos-gastos-v2" em sw.js (v3, v4...) para o celular atualizar.
+  - A fatura soma os gastos do mes por conta/cartao; nao considera dia de fechamento.
+  - Sincronizacao: em edicoes simultaneas do mesmo lancamento vale a mais recente.
